@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { Palette, Users, Lightbulb, Target } from 'lucide-react'
+import { Palette, Users, Lightbulb, Target, Award, Zap } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -12,28 +12,38 @@ const skills = [
   {
     icon: Palette,
     title: 'Design de Interface',
-    description: 'Criação de interfaces visuais atraentes e funcionais com foco em usabilidade',
+    description: 'Criação de interfaces visuais atraentes e funcionais com foco em usabilidade e estética moderna',
   },
   {
     icon: Users,
     title: 'Experiência do Usuário',
-    description: 'Pesquisa e análise de usuários para criar experiências centradas nas pessoas',
+    description: 'Pesquisa profunda e análise de usuários para criar experiências memoráveis e centradas nas pessoas',
   },
   {
     icon: Lightbulb,
     title: 'Design Thinking',
-    description: 'Resolução criativa de problemas através de metodologias ágeis',
+    description: 'Resolução criativa de problemas através de metodologias ágeis e pensamento inovador',
   },
   {
     icon: Target,
-    title: 'Prototipagem',
-    description: 'Desenvolvimento de protótipos interativos e testes de usabilidade',
+    title: 'Prototipagem Rápida',
+    description: 'Desenvolvimento ágil de protótipos interativos e testes de usabilidade iterativos',
+  },
+  {
+    icon: Award,
+    title: 'Design System',
+    description: 'Criação de sistemas de design escaláveis e componentes reutilizáveis para consistência',
+  },
+  {
+    icon: Zap,
+    title: 'Animações & Motion',
+    description: 'Micro-interações e animações que trazem vida e personalidade às interfaces',
   },
 ]
 
 /**
  * About Section - Professional bio with skill cards
- * Features: Fade-up animations, stagger reveal for cards
+ * Features: Fade-up animations, stagger reveal for cards, hover effects
  */
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -86,7 +96,7 @@ export function AboutSection() {
           y: 0,
           scale: 1,
           duration: 0.8,
-          stagger: 0.15,
+          stagger: 0.1,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: cardsRef.current,
@@ -101,36 +111,38 @@ export function AboutSection() {
   }, [])
 
   return (
-    <section id="about" ref={sectionRef} className="py-32 px-6">
-      <div className="container mx-auto max-w-6xl">
-        <div className="space-y-6 text-center mb-20">
-          <h2 ref={titleRef} className="text-5xl md:text-6xl font-bold">
+    <section id="about" ref={sectionRef} className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 relative">
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent/5 to-transparent pointer-events-none" />
+      
+      <div className="container mx-auto max-w-6xl relative z-10">
+        <div className="space-y-4 sm:space-y-6 text-center mb-12 sm:mb-16 md:mb-20">
+          <h2 ref={titleRef} className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold">
             Sobre Mim
           </h2>
           <p
             ref={descRef}
-            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed"
+            className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed px-2"
           >
             Sou designer UX & UI apaixonado por criar experiências digitais que fazem a diferença na
-            vida das pessoas. Com foco em design centrado no usuário, trabalho para transformar
-            ideias complexas em interfaces simples e intuitivas.
+            vida das pessoas. Com foco em design centrado no usuário e atenção aos detalhes, trabalho para transformar
+            ideias complexas em interfaces simples, intuitivas e visualmente impactantes.
           </p>
         </div>
 
-        <div ref={cardsRef} className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div ref={cardsRef} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {skills.map((skill, index) => (
             <Card
               key={index}
-              className="border-border hover:border-accent transition-all duration-300 group"
+              className="border-border hover:border-accent transition-all duration-300 group hover:shadow-lg hover:shadow-accent/10"
             >
-              <CardContent className="pt-8 pb-6 text-center">
-                <div className="space-y-4">
-                  <div className="w-16 h-16 mx-auto rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
-                    <skill.icon className="w-8 h-8 text-accent" />
+              <CardContent className="pt-6 sm:pt-8 pb-5 sm:pb-6 text-center px-4">
+                <div className="space-y-3 sm:space-y-4">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent/20 group-hover:scale-110 transition-all duration-300">
+                    <skill.icon className="w-7 h-7 sm:w-8 sm:h-8 text-accent" />
                   </div>
                   <div className="space-y-2">
-                    <h3 className="font-semibold text-xl">{skill.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
+                    <h3 className="font-semibold text-lg sm:text-xl group-hover:text-accent transition-colors">{skill.title}</h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                       {skill.description}
                     </p>
                   </div>

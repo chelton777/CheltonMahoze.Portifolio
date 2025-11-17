@@ -77,22 +77,22 @@ export function SkillsSection() {
   }, [])
 
   return (
-    <section id="skills" ref={sectionRef} className="py-32 px-6 bg-card/50">
+    <section id="skills" ref={sectionRef} className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 bg-card/50">
       <div className="container mx-auto max-w-6xl">
-        <h2 ref={titleRef} className="text-5xl md:text-6xl font-bold text-center mb-20">
+        <h2 ref={titleRef} className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-center mb-12 sm:mb-16 md:mb-20">
           Habilidades & Ferramentas
         </h2>
 
-        <div ref={categoriesRef} className="space-y-12">
+        <div ref={categoriesRef} className="space-y-8 sm:space-y-12">
           {skillCategories.map((category, index) => (
-            <div key={index} className="space-y-4">
-              <h3 className="text-2xl font-semibold text-accent">{category.title}</h3>
-              <div className="flex flex-wrap gap-3">
+            <div key={index} className="space-y-3 sm:space-y-4">
+              <h3 className="text-xl sm:text-2xl font-semibold text-accent">{category.title}</h3>
+              <div className="flex flex-wrap gap-2 sm:gap-3">
                 {category.skills.map((skill, skillIndex) => (
                   <Badge
                     key={skillIndex}
                     variant="secondary"
-                    className="text-base px-4 py-2 hover:bg-accent hover:text-accent-foreground transition-colors cursor-default"
+                    className="text-sm sm:text-base px-3 py-1.5 sm:px-4 sm:py-2 hover:bg-accent hover:text-accent-foreground transition-colors cursor-default"
                   >
                     {skill}
                   </Badge>

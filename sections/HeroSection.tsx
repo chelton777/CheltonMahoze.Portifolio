@@ -1,183 +1,97 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
-import { Github, Linkedin, Mail, Dribbble, ArrowDown } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { HeroHighlight, Highlight } from '@/components/ui/hero-highlight'
+import { Github, Linkedin, Mail, Dribbble } from 'lucide-react'
 import Link from 'next/link'
-import { Button } from '@/components/ui/button'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Image from 'next/image'
 
-gsap.registerPlugin(ScrollTrigger)
-
-/**
- * Hero Section - Premium landing area with GSAP animations
- * Features: Stagger text reveal, parallax effects, scroll indicator
- */
 export function HeroSection() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const titleRef = useRef<HTMLHeadingElement>(null)
-  const subtitleRef = useRef<HTMLParagraphElement>(null)
-  const descRef = useRef<HTMLParagraphElement>(null)
-  const ctaRef = useRef<HTMLDivElement>(null)
-  const socialsRef = useRef<HTMLDivElement>(null)
-  const scrollIndicatorRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Initial animations - Stagger reveal
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      
-      tl.fromTo(
-        titleRef.current,
-        { opacity: 0, y: 100, scale: 0.9 },
-        { opacity: 1, y: 0, scale: 1, duration: 1.2, delay: 0.3 }
-      )
-        .fromTo(
-          subtitleRef.current,
-          { opacity: 0, y: 50 },
-          { opacity: 1, y: 0, duration: 0.8 },
-          '-=0.6'
-        )
-        .fromTo(
-          descRef.current,
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 0.8 },
-          '-=0.4'
-        )
-        .fromTo(
-          ctaRef.current?.children || [],
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, duration: 0.6, stagger: 0.15 },
-          '-=0.4'
-        )
-        .fromTo(
-          socialsRef.current?.children || [],
-          { opacity: 0, scale: 0, rotate: -180 },
-          { opacity: 1, scale: 1, rotate: 0, duration: 0.5, stagger: 0.1 },
-          '-=0.3'
-        )
-        .fromTo(
-          scrollIndicatorRef.current,
-          { opacity: 0, y: -20 },
-          { opacity: 1, y: 0, duration: 0.8 },
-          '-=0.2'
-        )
-
-      // Parallax scroll effect
-      gsap.to(sectionRef.current, {
-        yPercent: 30,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 1,
-        },
-      })
-
-      // Scroll indicator animation loop
-      gsap.to(scrollIndicatorRef.current, {
-        y: 10,
-        duration: 1,
-        repeat: -1,
-        yoyo: true,
-        ease: 'power1.inOut',
-      })
-    }, sectionRef)
-
-    return () => ctx.revert()
-  }, [])
-
   return (
-    <section
-      ref={sectionRef}
-      className="relative min-h-screen flex items-center justify-center px-6 pt-20 overflow-hidden"
-    >
-      {/* Premium gradient glow background */}
-      <div className="absolute inset-0 gradient-glow" />
-      
-      <div className="container mx-auto max-w-5xl relative z-10">
-        <div className="space-y-8 text-center">
-          <div className="space-y-6">
-            <h1
-              ref={titleRef}
-              className="text-6xl lg:text-9xl tracking-tight font-bold text-gradient"
-            >
-              Chelton Mahoze
-            </h1>
-            
-            <p
-              ref={subtitleRef}
-              className="text-3xl md:text-4xl text-foreground/90 font-semibold"
-            >
-              Designer UX & UI
-            </p>
+    <section id="home" className="relative">
+      <HeroHighlight>
+        <div className="container mx-auto px-4 sm:px-6 py-20 sm:py-32 flex flex-col items-center justify-center min-h-screen pt-20 md:pt-32">
+          <div className="flex justify-center mb-6 sm:mb-8">
+            <div className="relative group">
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full blur-xl opacity-50 group-hover:opacity-75 transition-opacity" />
+              <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white/30 shadow-2xl">
+                <Image
+                  src="/images/design-mode/6899e3b4-f44e-4189-9181-8f4e4b52db7c.jpg"
+                  alt="Chelton Mahoze"
+                  width={128}
+                  height={128}
+                  className="object-cover"
+                  priority
+                />
+              </div>
+            </div>
           </div>
 
-          <p
-            ref={descRef}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
+          <motion.h1
+            initial={{
+              opacity: 0,
+              y: 20,
+            }}
+            animate={{
+              opacity: 1,
+              y: [20, -5, 0],
+            }}
+            transition={{
+              duration: 0.5,
+              ease: [0.4, 0.0, 0.2, 1],
+            }}
+            className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold text-neutral-700 dark:text-white max-w-4xl leading-relaxed lg:leading-snug text-center mx-auto px-2"
           >
-            Transformando ideias complexas em experiências digitais simples, elegantes e 
-            centradas no usuário. Design que conecta pessoas e tecnologia.
-          </p>
+            Transformando ideias em{' '}
+            <Highlight className="text-black dark:text-white">
+              experiências digitais memoráveis
+            </Highlight>
+            . Designer UX & UI focado em criar interfaces que conectam pessoas e tecnologia.
+          </motion.h1>
 
-          <div ref={ctaRef} className="flex items-center justify-center gap-4 flex-wrap pt-4">
-            <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
-              <Link href="#projects">Ver Projetos</Link>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="font-semibold">
-              <Link href="#contact">Entrar em Contato</Link>
-            </Button>
-          </div>
-
-          <div ref={socialsRef} className="flex items-center justify-center gap-6 pt-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.5 }}
+            className="flex items-center justify-center gap-4 sm:gap-6 mt-8 sm:mt-12"
+          >
             <Link
-              href="https://github.com"
+              href="https://github.com/chelton777"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-accent transition-colors"
+              className="text-neutral-600 dark:text-neutral-400 hover:text-blue-500 dark:hover:text-blue-400 transition-all hover:scale-110 active:scale-95"
               aria-label="GitHub"
             >
-              <Github size={28} />
+              <Github size={24} className="sm:w-7 sm:h-7" />
             </Link>
             <Link
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-accent transition-colors"
+              className="text-neutral-600 dark:text-neutral-400 hover:text-blue-500 dark:hover:text-blue-400 transition-all hover:scale-110 active:scale-95"
               aria-label="LinkedIn"
             >
-              <Linkedin size={28} />
+              <Linkedin size={24} className="sm:w-7 sm:h-7" />
             </Link>
             <Link
               href="https://dribbble.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-accent transition-colors"
+              className="text-neutral-600 dark:text-neutral-400 hover:text-blue-500 dark:hover:text-blue-400 transition-all hover:scale-110 active:scale-95"
               aria-label="Dribbble"
             >
-              <Dribbble size={28} />
+              <Dribbble size={24} className="sm:w-7 sm:h-7" />
             </Link>
             <Link
               href="mailto:cheltonmahoze7@gmail.com"
-              className="text-muted-foreground hover:text-accent transition-colors"
+              className="text-neutral-600 dark:text-neutral-400 hover:text-blue-500 dark:hover:text-blue-400 transition-all hover:scale-110 active:scale-95"
               aria-label="Email"
             >
-              <Mail size={28} />
+              <Mail size={24} className="sm:w-7 sm:h-7" />
             </Link>
-          </div>
+          </motion.div>
         </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div
-        ref={scrollIndicatorRef}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground"
-      >
-        <span className="text-sm font-medium">Scroll</span>
-        <ArrowDown size={20} />
-      </div>
+      </HeroHighlight>
     </section>
   )
 }

@@ -3,8 +3,46 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Premium dark theme with electric blue accents */
+/* Added light theme support with proper color variables */
 :root {
+  /* Light theme colors */
+  --background: oklch(0.98 0.002 106);
+  --foreground: oklch(0.12 0.004 286);
+  --card: oklch(0.96 0.002 106);
+  --card-foreground: oklch(0.12 0.004 286);
+  --popover: oklch(0.98 0.002 106);
+  --popover-foreground: oklch(0.12 0.004 286);
+  --primary: oklch(0.60 0.25 240);
+  --primary-foreground: oklch(0.98 0.002 106);
+  --secondary: oklch(0.92 0.008 286);
+  --secondary-foreground: oklch(0.12 0.004 286);
+  --muted: oklch(0.94 0.006 286);
+  --muted-foreground: oklch(0.45 0.008 286);
+  --accent: oklch(0.60 0.25 240);
+  --accent-foreground: oklch(0.98 0.002 106);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.98 0.002 106);
+  --border: oklch(0.88 0.008 286);
+  --input: oklch(0.88 0.008 286);
+  --ring: oklch(0.60 0.25 240);
+  --chart-1: oklch(0.60 0.25 240);
+  --chart-2: oklch(0.55 0.14 280);
+  --chart-3: oklch(0.65 0.12 320);
+  --chart-4: oklch(0.50 0.16 200);
+  --chart-5: oklch(0.52 0.15 160);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.96 0.002 106);
+  --sidebar-foreground: oklch(0.12 0.004 286);
+  --sidebar-primary: oklch(0.60 0.25 240);
+  --sidebar-primary-foreground: oklch(0.98 0.002 106);
+  --sidebar-accent: oklch(0.94 0.006 286);
+  --sidebar-accent-foreground: oklch(0.12 0.004 286);
+  --sidebar-border: oklch(0.88 0.008 286);
+  --sidebar-ring: oklch(0.60 0.25 240);
+}
+
+/* Dark theme colors */
+.dark {
   --background: oklch(0.08 0.002 286);
   --foreground: oklch(0.98 0.002 106);
   --card: oklch(0.12 0.004 286);
@@ -29,7 +67,6 @@
   --chart-3: oklch(0.7 0.12 320);
   --chart-4: oklch(0.5 0.16 200);
   --chart-5: oklch(0.55 0.15 160);
-  --radius: 0.75rem;
   --sidebar: oklch(0.12 0.004 286);
   --sidebar-foreground: oklch(0.98 0.002 106);
   --sidebar-primary: oklch(0.70 0.25 240);
@@ -89,7 +126,6 @@
     @apply bg-background text-foreground;
   }
   
-  /* Smooth scrolling and premium styling */
   html {
     scroll-behavior: smooth;
   }
@@ -115,7 +151,6 @@
   }
 }
 
-/* Premium gradient effects */
 @layer utilities {
   .gradient-glow {
     background: radial-gradient(circle at center, oklch(0.70 0.25 240 / 0.15) 0%, transparent 70%);
@@ -126,5 +161,23 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+  
+  /* Adiciona animação de marquee para LogoCloud */
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+  
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+  
+  .animate-marquee:hover {
+    animation-play-state: paused;
   }
 }

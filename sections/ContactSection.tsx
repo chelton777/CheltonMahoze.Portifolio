@@ -118,29 +118,29 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" ref={sectionRef} className="py-32 px-6 bg-card/50">
+    <section id="contact" ref={sectionRef} className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 bg-card/50">
       <div className="container mx-auto max-w-5xl">
-        <div className="space-y-6 text-center mb-20">
-          <h2 ref={titleRef} className="text-5xl md:text-6xl font-bold">
+        <div className="space-y-4 sm:space-y-6 text-center mb-12 sm:mb-16 md:mb-20">
+          <h2 ref={titleRef} className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold">
             Vamos Trabalhar Juntos
           </h2>
           <p
             ref={descRef}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
+            className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed px-2"
           >
             Tem um projeto em mente? Entre em contato e vamos criar algo incrível
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
           <div ref={formRef} className="md:col-span-2">
             <Card>
               <CardHeader>
-                <CardTitle className="text-2xl">Envie uma Mensagem</CardTitle>
-                <CardDescription>Preencha o formulário e responderei em breve</CardDescription>
+                <CardTitle className="text-xl sm:text-2xl">Envie uma Mensagem</CardTitle>
+                <CardDescription className="text-sm sm:text-base">Preencha o formulário e responderei em breve</CardDescription>
               </CardHeader>
               <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
                   <div className="space-y-2">
                     <label htmlFor="name" className="text-sm font-medium">
                       Nome
@@ -193,44 +193,44 @@ export function ContactSection() {
             </Card>
           </div>
 
-          <div ref={infoCardsRef} className="space-y-6">
+          <div ref={infoCardsRef} className="space-y-4 sm:space-y-6">
             <Card className="hover:border-accent transition-colors">
-              <CardContent className="pt-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-6 h-6 text-accent" />
+              <CardContent className="pt-5 sm:pt-6">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
+                    <Mail className="w-5 h-5 sm:w-6 sm:h-6 text-accent" />
                   </div>
-                  <div className="space-y-1">
-                    <h3 className="font-semibold text-lg">Email</h3>
-                    <p className="text-sm text-muted-foreground break-words">cheltonmahoze7@gmail.com</p>
+                  <div className="space-y-1 min-w-0">
+                    <h3 className="font-semibold text-base sm:text-lg">Email</h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground break-words">cheltonmahoze7@gmail.com</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
             <Card className="hover:border-accent transition-colors">
-              <CardContent className="pt-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-6 h-6 text-accent" />
+              <CardContent className="pt-5 sm:pt-6">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-5 h-5 sm:w-6 sm:h-6 text-accent" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="font-semibold text-lg">Telefone</h3>
-                    <p className="text-sm text-muted-foreground">+258 846148256</p>
+                    <h3 className="font-semibold text-base sm:text-lg">Telefone</h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground">+258 846148256</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
             <Card className="hover:border-accent transition-colors">
-              <CardContent className="pt-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-6 h-6 text-accent" />
+              <CardContent className="pt-5 sm:pt-6">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-5 h-5 sm:w-6 sm:h-6 text-accent" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="font-semibold text-lg">Localização</h3>
-                    <p className="text-sm text-muted-foreground">Coimbra, Portugal</p>
+                    <h3 className="font-semibold text-base sm:text-lg">Localização</h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground">Coimbra, Portugal</p>
                   </div>
                 </div>
               </CardContent>

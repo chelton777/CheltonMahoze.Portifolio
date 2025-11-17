@@ -8,6 +8,7 @@ import { ExternalLink } from 'lucide-react'
 import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { DynamicFrameLayout } from '@/components/ui/dynamic-frame-layout'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -43,6 +44,72 @@ const projects = [
     image: '/health-wellness-app-design.jpg',
     tags: ['Mobile Design', 'UX/UI', 'Prototyping'],
     link: '/templates/saude',
+  },
+]
+
+const demoFrames = [
+  {
+    id: 1,
+    video: 'https://static.cdn-luma.com/files/981e483f71aa764b/Company%20Thing%20Exported.mp4',
+    defaultPos: { x: 0, y: 0, w: 4, h: 4 },
+    mediaSize: 1,
+    isHovered: false,
+  },
+  {
+    id: 2,
+    video: 'https://static.cdn-luma.com/files/58ab7363888153e3/WebGL%20Exported%20(1).mp4',
+    defaultPos: { x: 4, y: 0, w: 4, h: 4 },
+    mediaSize: 1,
+    isHovered: false,
+  },
+  {
+    id: 3,
+    video: 'https://static.cdn-luma.com/files/58ab7363888153e3/Jitter%20Exported%20Poster.mp4',
+    defaultPos: { x: 8, y: 0, w: 4, h: 4 },
+    mediaSize: 1,
+    isHovered: false,
+  },
+  {
+    id: 4,
+    video: 'https://static.cdn-luma.com/files/58ab7363888153e3/Exported%20Web%20Video.mp4',
+    defaultPos: { x: 0, y: 4, w: 4, h: 4 },
+    mediaSize: 1,
+    isHovered: false,
+  },
+  {
+    id: 5,
+    video: 'https://static.cdn-luma.com/files/58ab7363888153e3/Logo%20Exported.mp4',
+    defaultPos: { x: 4, y: 4, w: 4, h: 4 },
+    mediaSize: 1,
+    isHovered: false,
+  },
+  {
+    id: 6,
+    video: 'https://static.cdn-luma.com/files/58ab7363888153e3/Animation%20Exported%20(4).mp4',
+    defaultPos: { x: 8, y: 4, w: 4, h: 4 },
+    mediaSize: 1,
+    isHovered: false,
+  },
+  {
+    id: 7,
+    video: 'https://static.cdn-luma.com/files/58ab7363888153e3/Illustration%20Exported%20(1).mp4',
+    defaultPos: { x: 0, y: 8, w: 4, h: 4 },
+    mediaSize: 1,
+    isHovered: false,
+  },
+  {
+    id: 8,
+    video: 'https://static.cdn-luma.com/files/58ab7363888153e3/Art%20Direction%20Exported.mp4',
+    defaultPos: { x: 4, y: 8, w: 4, h: 4 },
+    mediaSize: 1,
+    isHovered: false,
+  },
+  {
+    id: 9,
+    video: 'https://static.cdn-luma.com/files/58ab7363888153e3/Product%20Video.mp4',
+    defaultPos: { x: 8, y: 8, w: 4, h: 4 },
+    mediaSize: 1,
+    isHovered: false,
   },
 ]
 
@@ -151,56 +218,23 @@ export function ProjectsSection() {
   }, [])
 
   return (
-    <section id="projects" ref={sectionRef} className="py-32 px-6">
-      <div className="container mx-auto max-w-6xl">
-        <div className="space-y-6 text-center mb-20">
-          <h2 ref={titleRef} className="text-5xl md:text-6xl font-bold">
-            Projetos em Destaque
-          </h2>
-          <p
-            ref={descRef}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
-          >
-            Alguns dos projetos que tive o prazer de trabalhar
-          </p>
-        </div>
-
-        <div ref={projectsRef} className="grid md:grid-cols-2 gap-12">
-          {projects.map((project, index) => (
-            <Link key={index} href={project.link} className="group block">
-              <Card className="overflow-hidden border-border hover:border-accent transition-all duration-500 h-full">
-                <div className="relative aspect-video overflow-hidden bg-muted">
-                  <Image
-                    src={project.image || '/placeholder.svg'}
-                    alt={project.title}
-                    fill
-                    className="object-cover project-image transition-transform duration-700 group-hover:scale-110"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-accent/0 group-hover:bg-accent/10 transition-colors duration-300" />
-                  <div className="absolute top-4 right-4 w-12 h-12 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <ExternalLink className="w-6 h-6 text-accent" />
-                  </div>
-                </div>
-                <CardContent className="p-6 space-y-4">
-                  <div className="space-y-3">
-                    <h3 className="text-2xl font-semibold group-hover:text-accent transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed">{project.description}</p>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag, tagIndex) => (
-                      <Badge key={tagIndex} variant="secondary" className="text-sm">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
-          ))}
-        </div>
+    <section id="projects" className="py-16 sm:py-20 md:py-24">
+      <div className="container mx-auto px-4 sm:px-6 mb-8 sm:mb-12">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-3 sm:mb-4">
+          Projetos em Destaque
+        </h2>
+        <p className="text-base sm:text-lg text-center text-muted-foreground max-w-2xl mx-auto px-2">
+          Explore meu portfólio de trabalhos recentes
+        </p>
+      </div>
+      
+      <div className="min-h-[60vh] sm:min-h-[80vh] md:min-h-screen bg-background px-2 sm:px-4">
+        <DynamicFrameLayout 
+          frames={demoFrames} 
+          className="w-full h-full" 
+          hoverSize={5}
+          gapSize={3}
+        />
       </div>
     </section>
   )
